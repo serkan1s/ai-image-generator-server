@@ -8,7 +8,6 @@ const configuration = new Configuration({
 });
 const openai = new OpenAIApi(configuration);
 
-console.log(process.env.OPENAI_API_KEY)
 const app = express();
 
 app.use(cors())
@@ -35,7 +34,7 @@ app.post('/create-image', async (req, res) => {
             throw new Error("Invalid response data");
         }
     } catch (error) {
-        console.error(error);
+        console.error('Image generation failed:', error.response?.status || 'unknown');
         res.status(500).send("An error occurred");
     }
 });
